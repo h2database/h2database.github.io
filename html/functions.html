@@ -88,7 +88,7 @@ Functions
 <a href="grammar.html">SQL Grammar</a><br />
 <a href="systemtables.html">System Tables</a><br />
 <a href="../javadoc/index.html">Javadoc</a><br />
-<a href="https://github.com/h2database/h2database/releases/download/version-2.5.252/h2.pdf">PDF (2 MB)</a><br />
+<a href="https://github.com/h2database/h2database/releases/download/version-2.6.260/h2.pdf">PDF (2 MB)</a><br />
 <br />
 <b>Support</b><br />
 <a href="faq.html">FAQ</a><br />
@@ -3481,7 +3481,7 @@ syntax-end -->
 <span class="ruleH2">CSVWRITE ( <a href="grammar.html#string">fileNameString</a>, <a href="grammar.html#string">queryString</a> [, <a href="grammar.html#csv_options">csvOptions</a> [, <a href="grammar.html#string">lineSepString</a>] ] )</span>
 </pre>
 syntax-end -->
-<p>Writes a <code class="notranslate">CSV</code> (comma separated values). The file is overwritten if it exists. If only a file name is specified, it will be written to the current working directory. For each parameter, <code class="notranslate">NULL</code> means the default value should be used. The default charset is the default value for this system, and the default field separator is a comma.</p><p>The values are converted to text using the default string representation; if another conversion is required you need to change the select statement accordingly. The parameter nullString is used when writing <code class="notranslate">NULL</code> (by default nothing is written when <code class="notranslate">NULL</code> appears). The default line separator is the default value for this system (system property <code class="notranslate">line.separator</code>).</p><p>The returned value is the number or rows written. Admin rights are required to execute this command.</p>
+<p>Writes a <code class="notranslate">CSV</code> (comma separated values). The file is overwritten if it exists. If only a file name is specified, it will be written to the current working directory. For each parameter, <code class="notranslate">NULL</code> means the default value should be used. The default charset is the default value for this system, and the default field separator is a comma.</p><p>The values are converted to text using the default string representation; if another conversion is required you need to change the select statement accordingly. <code class="notranslate">BINARY, VARBINARY</code>, and <code class="notranslate">BLOB</code> values are written as hexadecimal strings, because their default string representation is a lossy <code class="notranslate">UTF</code>-8 decoding. To read such a file back, list the columns in the <code class="notranslate">binaryColumns</code> option of <code class="notranslate">CSVREAD</code>. The parameter nullString is used when writing <code class="notranslate">NULL</code> (by default nothing is written when <code class="notranslate">NULL</code> appears). The default line separator is the default value for this system (system property <code class="notranslate">line.separator</code>).</p><p>The returned value is the number or rows written. Admin rights are required to execute this command.</p>
 <p>Example:</p>
 <p class="notranslate">CALL CSVWRITE(&#39;data/test.csv&#39;, &#39;SELECT * FROM TEST&#39;);<br />CALL CSVWRITE(&#39;data/test2.csv&#39;, &#39;SELECT * FROM TEST&#39;, &#39;charset=UTF-8 fieldSeparator=|&#39;);<br />-- Write a tab-separated file<br />CALL CSVWRITE(&#39;data/test.tsv&#39;, &#39;SELECT * FROM TEST&#39;, &#39;charset=UTF-8 fieldSeparator=&#39; || CHAR(9));</p>
 

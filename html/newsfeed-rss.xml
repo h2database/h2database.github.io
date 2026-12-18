@@ -5,8 +5,13 @@
         <link>https://h2database.com/</link>
         <description>H2 Database Engine</description>
         <language>en-us</language>
-        <pubDate>Wed, 23 Sep 2026 19:24:31 GMT</pubDate>
-        <lastBuildDate>Wed, 23 Sep 2026 19:24:31 GMT</lastBuildDate>
+        <pubDate>Fri, 18 Dec 2026 14:06:41 GMT</pubDate>
+        <lastBuildDate>Fri, 18 Dec 2026 14:06:41 GMT</lastBuildDate>
+        <item>
+            <title>New version available: 2.6.260 (2026-12-18)</title>
+            <link>https://h2database.com/</link>
+            <description><![CDATA[New version available: 2.6.260 (2026-12-18)]]></description>
+        </item>
         <item>
             <title>New version available: 2.5.252 (2026-09-23)</title>
             <link>https://h2database.com/</link>
@@ -81,11 +86,6 @@
             <title>New version available: 1.4.200 (2019-10-14)</title>
             <link>https://h2database.com/</link>
             <description><![CDATA[New version available: 1.4.200 (2019-10-14)]]></description>
-        </item>
-        <item>
-            <title>New version available: 1.4.199 (2019-03-13)</title>
-            <link>https://h2database.com/</link>
-            <description><![CDATA[New version available: 1.4.199 (2019-03-13)]]></description>
         </item>
     </channel>
 </rss>

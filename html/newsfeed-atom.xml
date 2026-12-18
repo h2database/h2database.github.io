@@ -6,7 +6,22 @@
         <name>Thomas Mueller</name>
     </author>
     <link rel="self" href="https://h2database.com/html/newsfeed-atom.xml"/>
-    <updated>2026-09-23T19:24:31Z</updated>
+    <updated>2026-12-18T14:06:41Z</updated>
+    <entry>
+        <title type="text">New version available: 2.6.260 (2026-12-18)</title>
+        <link rel="alternate" type="text/html" href="https://h2database.com/"/>
+        <id>https://h2database.com//165</id>
+        <updated>2026-12-18T12:00:00Z</updated>
+        <content type="html">
+            <![CDATA[A new version of H2 is available for
+            <a href="https://h2database.com">download</a>.
+            (You may have to click 'Refresh').
+            <br />
+            For details, see the
+            <a href="https://h2database.com/html/changelog.html">change log</a>.
+            ]]>
+        </content>
+    </entry>
     <entry>
         <title type="text">New version available: 2.5.252 (2026-09-23)</title>
         <link rel="alternate" type="text/html" href="https://h2database.com/"/>
@@ -222,21 +237,6 @@
         <link rel="alternate" type="text/html" href="https://h2database.com/"/>
         <id>https://h2database.com//150</id>
         <updated>2019-10-14T12:00:00Z</updated>
-        <content type="html">
-            <![CDATA[A new version of H2 is available for
-            <a href="https://h2database.com">download</a>.
-            (You may have to click 'Refresh').
-            <br />
-            For details, see the
-            <a href="https://h2database.com/html/changelog.html">change log</a>.
-            ]]>
-        </content>
-    </entry>
-    <entry>
-        <title type="text">New version available: 1.4.199 (2019-03-13)</title>
-        <link rel="alternate" type="text/html" href="https://h2database.com/"/>
-        <id>https://h2database.com//149</id>
-        <updated>2019-03-13T12:00:00Z</updated>
         <content type="html">
             <![CDATA[A new version of H2 is available for
             <a href="https://h2database.com">download</a>.

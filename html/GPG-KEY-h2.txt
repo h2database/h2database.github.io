@@ -6,7 +6,7 @@ Key size: ED25519
 Date: 2026-09-04
 
 You can import this key using a public key server:
-$ gpg --keyserver hkps://keyserver.ubuntu.com --recv D09CCACA34B6BCB1A98068DD739D53C0A4CF0287
+$ gpg --keyserver keyserver.ubuntu.com --recv D09CCACA34B6BCB1A98068DD739D53C0A4CF0287
 
 You can also verify locally a manually downloaded key with:
 $ gpg --import --import-options show-only h2.gpg

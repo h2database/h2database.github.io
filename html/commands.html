@@ -88,7 +88,7 @@ Commands
 <a href="grammar.html">SQL Grammar</a><br />
 <a href="systemtables.html">System Tables</a><br />
 <a href="../javadoc/index.html">Javadoc</a><br />
-<a href="https://github.com/h2database/h2database/releases/download/version-2.5.252/h2.pdf">PDF (2 MB)</a><br />
+<a href="https://github.com/h2database/h2database/releases/download/version-2.6.260/h2.pdf">PDF (2 MB)</a><br />
 <br />
 <b>Support</b><br />
 <a href="faq.html">FAQ</a><br />
@@ -1067,16 +1067,16 @@ VALUES (1, &#39;Hello&#39;), (2, &#39;World&#39;);</p>
 <h3 id="with" class="notranslate" onclick="switchBnf(this)">WITH</h3>
 <!-- railroad-start -->
 <pre name="bnf" style="display: none">
-WITH [ RECURSIVE ] { <a href="grammar.html#name">name</a> [( <a href="grammar.html#name">columnName</a> [,...] )] AS ( <a href="grammar.html#query">query</a> ) [,...] }
+WITH [ RECURSIVE ] { <a href="grammar.html#query_name">queryName</a> [( <a href="grammar.html#name">columnName</a> [,...] )] AS ( <a href="grammar.html#query">query</a> ) } [,...]
 <a href="grammar.html#query">query</a>
 </pre>
 <div name="railroad">
-<table class="railroad"><tr class="railroad"><td class="d"><code class="c">WITH</code></td><td class="d"><table class="railroad"><tr class="railroad"><td class="ts"></td><td class="d">&nbsp;</td><td class="te"></td></tr><tr class="railroad"><td class="ls"></td><td class="d"><code class="c">RECURSIVE</code></td><td class="le"></td></tr></table></td><td class="d"><code class="c"><a href="grammar.html#name">name</a></code></td><td class="d"><table class="railroad"><tr class="railroad"><td class="ts"></td><td class="d">&nbsp;</td><td class="te"></td></tr><tr class="railroad"><td class="ls"></td><td class="d"><table class="railroad"><tr class="railroad"><td class="d"><code class="c">( <a href="grammar.html#name">columnName</a></code></td><td class="d"><table class="railroad"><tr class="railroad"><td class="ts"></td><td class="d">&nbsp;</td><td class="te"></td></tr><tr class="railroad"><td class="ls"></td><td class="d"><code class="c">, ...</code></td><td class="le"></td></tr></table></td><td class="d"><code class="c">)</code></td></tr></table></td><td class="le"></td></tr></table></td><td class="d"><code class="c">AS ( <a href="grammar.html#query">query</a> )</code></td><td class="d"><table class="railroad"><tr class="railroad"><td class="ts"></td><td class="d">&nbsp;</td><td class="te"></td></tr><tr class="railroad"><td class="ls"></td><td class="d"><code class="c">, ...</code></td><td class="le"></td></tr></table></td></tr></table><br /><code class="c"><a href="grammar.html#query">query</a></code>
+<table class="railroad"><tr class="railroad"><td class="d"><code class="c">WITH</code></td><td class="d"><table class="railroad"><tr class="railroad"><td class="ts"></td><td class="d">&nbsp;</td><td class="te"></td></tr><tr class="railroad"><td class="ls"></td><td class="d"><code class="c">RECURSIVE</code></td><td class="le"></td></tr></table></td><td class="d"><code class="c"><a href="grammar.html#query_name">queryName</a></code></td><td class="d"><table class="railroad"><tr class="railroad"><td class="ts"></td><td class="d">&nbsp;</td><td class="te"></td></tr><tr class="railroad"><td class="ls"></td><td class="d"><table class="railroad"><tr class="railroad"><td class="d"><code class="c">( <a href="grammar.html#name">columnName</a></code></td><td class="d"><table class="railroad"><tr class="railroad"><td class="ts"></td><td class="d">&nbsp;</td><td class="te"></td></tr><tr class="railroad"><td class="ls"></td><td class="d"><code class="c">, ...</code></td><td class="le"></td></tr></table></td><td class="d"><code class="c">)</code></td></tr></table></td><td class="le"></td></tr></table></td><td class="d"><code class="c">AS ( <a href="grammar.html#query">query</a> )</code></td><td class="d"><table class="railroad"><tr class="railroad"><td class="ts"></td><td class="d">&nbsp;</td><td class="te"></td></tr><tr class="railroad"><td class="ls"></td><td class="d"><code class="c">, ...</code></td><td class="le"></td></tr></table></td></tr></table><br /><code class="c"><a href="grammar.html#query">query</a></code>
 </div>
 <!-- railroad-end -->
 <!-- syntax-start
 <pre class="notranslate">
-WITH [ RECURSIVE ] { <a href="grammar.html#name">name</a> [( <a href="grammar.html#name">columnName</a> [,...] )] AS ( <a href="grammar.html#query">query</a> ) [,...] }
+WITH [ RECURSIVE ] { <a href="grammar.html#query_name">queryName</a> [( <a href="grammar.html#name">columnName</a> [,...] )] AS ( <a href="grammar.html#query">query</a> ) } [,...]
 <a href="grammar.html#query">query</a>
 </pre>
 syntax-end -->

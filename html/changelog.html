@@ -88,7 +88,7 @@ Change Log
 <a href="grammar.html">SQL Grammar</a><br />
 <a href="systemtables.html">System Tables</a><br />
 <a href="../javadoc/index.html">Javadoc</a><br />
-<a href="https://github.com/h2database/h2database/releases/download/version-2.5.252/h2.pdf">PDF (2 MB)</a><br />
+<a href="https://github.com/h2database/h2database/releases/download/version-2.6.260/h2.pdf">PDF (2 MB)</a><br />
 <br />
 <b>Support</b><br />
 <a href="faq.html">FAQ</a><br />
@@ -118,7 +118,78 @@ Change Log
 
 <h2>Next Version (unreleased)</h2>
 <ul>
+    <li>TRANSLATE does not remove characters without a corresponding replacement character</li>
     <li>nothing here yet</li>
+</ul>
+
+<h2>Version 2.6.260 (2026-12-18)</h2>
+<ul>
+    <li><a href="https://github.com/h2database/h2database/pull/4642">PR #4642</a>: LIKE with a pattern from a column returns NULL for all rows after a row whose pattern ends with the escape character</li>
+    <li><a href="https://github.com/h2database/h2database/pull/4632">PR #4632</a>: INTERSECT returns duplicate rows when the right query has FETCH, OFFSET or DISTINCT ON</li>
+    <li><a href="https://github.com/h2database/h2database/pull/4624">PR #4624</a>: JOIN ... USING or NATURAL JOIN on a common column of a previous RIGHT JOIN compares the column of the wrong table</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4471">Issue #4471</a>: Self-referencing foreign keys are not updated when multiple primary keys change</li>
+    <li><a href="https://github.com/h2database/h2database/issues/3721">Issue #3721</a>: TO_DATE and TO_CHAR with MON use longer abbreviated month names such as SEPT in some English locales</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4618">Issue #4618</a>: Synonyms: SELECT rejects the table name as column qualifier, UPDATE and DELETE reject the synonym name</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4129">Issue #4129</a>: OR comparisons between boolean and numeric values fail in compatibility modes</li>
+    <li><a href="https://github.com/h2database/h2database/pull/4590">PR #4590</a>: RIGHT JOIN ... USING or NATURAL RIGHT JOIN returns wrong values of a common column when the left table already has common columns of a previous join</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4570">Issue #4570</a>: MVStore.close() reuses the space of a chunk freed by the last commit before syncing</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4566">Issue #4566</a>: getObject(column, Interval.class) and Java functions with Interval parameters drop the sign of negative intervals</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4562">Issue #4562</a>: Read updated representations of equivalent secondary index values from the visible row</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4561">Issue #4561</a>: Preserve comparison-equivalent row values when sorted results are stored on disk</li>
+    <li><a href="https://github.com/h2database/h2database/pull/4579">PR #4579</a>: Read large pending pages from a consistent buffer source.</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4456">Issue #4456</a>: Index type different than query could lead to missing row</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4580">Issue #4580</a>: Re-executed query with IN condition on an index column returns deleted rows (stale IndexCursor)</li>
+    <li><a href="https://github.com/h2database/h2database/pull/4573">PR #4573</a>: Avoid possible &quot;chunk not found&quot; during automatic table analysis</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4518">Issue #4518</a>: write chunk metadata (incomplete) right after chunk creation</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4553">Issue #4553</a>: A power failure shortly after an update can leave an MVStore file that cannot be opened</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4559">Issue #4559</a>: NEXT VALUE FOR returns the same value for every row of a query with a window function</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4535">Issue #4535</a>: Lock wait never times out and uses a full CPU core when the lock owner has rolled back to a savepoint
+                        earlier in its transaction (for example, after a failed statement or INSERT ... ON DUPLICATE KEY UPDATE)</li>
+    <li><a href="https://github.com/h2database/h2database/issues/1755">Issue #1755</a>: TestQueryCache is not reliable on Travis</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4558">Issue #4558</a>: Preserve version until corresponding chunk is serialized</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4551">Issue #4551</a>: COVAR_POP, COVAR_SAMP, CORR and REGR_* return wrong results for values with a large common offset</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4549">Issue #4549</a>: Deadlock between two transactions: the one that should continue sometimes fails too, with "Transaction was illegally transitioned from CLOSED to ROLLING_BACK"</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4546">Issue #4546</a>: Values of ROW fields are converted to the data type of an earlier field and stored wrong without an error</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4251">Issue #4251</a>: Next sequence value incorrect when grouping in select</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4325">Issue #4325</a>: JSON array constructor by query cannot handle set operations in argument queries</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4528">Issue #4528</a>: DirectRecover script still fails for ARRAY, ROW and ENUM columns and loses the rows of unreadable pages without a message</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4541">Issue #4541</a>: SHUTDOWN COMPACT reports success when the compaction failed</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4526">Issue #4526</a>: DirectRecover sometimes writes a script without any data: The file is locked</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4539">Issue #4539</a>: SHUTDOWN COMPACT that fails leaves its copy threads running, so the JVM does not exit</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4523">Issue #4523</a>: 2.5.252: joins over INFORMATION_SCHEMA constraint tables are ~70x slower since meta indexes are visible to the planner</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4238">Issue #4238</a>: Respect case-insensitive identifiers in ON DUPLICATE KEY UPDATE</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4531">Issue #4531</a>: Recover changes binary values: BINARY VARYING, BINARY, BLOB and JAVA_OBJECT columns are restored wrong or not at all</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4529">Issue #4529</a>: Refused Restore or Backup releases the file lock of a database opened with nioMapped:, async:, retry: or split:</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4491">Issue #4491</a>: Restore over an open database loses committed rows without an error</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4513">Issue #4513</a>: Recover with assertions enabled stops at an unreadable leaf page</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4228">Issue #4228</a>: Parameter in WITH clause of prepared statement is not updated</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4488">Issue #4488</a>: Recover script restores no rows for tables with ROW columns</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4504">Issue #4504</a>: 2.5.x: deleting rows leaks pages, so the database file grows without bound</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4480">Issue #4480</a>: SCRIPT reads each table at a different moment (default READ COMMITTED), so a backup taken while transactions commit restores with duplicated and missing rows</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4507">Issue #4507</a>: Use an IN list on a later index column when the preceding index columns are fixed by equality</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4444">Issue #4444</a>: Recover script fails or restores wrong values for ENUM columns</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4237">Issue #4237</a>: WHERE does not reject window functions, but returns zero records instead</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4489">Issue #4489</a>: Recover silently skips pages it cannot read</li>
+    <li><a href="https://github.com/h2database/h2database/issues/3764">Issue #3764</a>: AssertionError in MVStore.closeStore(): oldestVersionToKeep.get() != currentVersion</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4501">Issue #4501</a>: LAZY_QUERY_EXECUTION evaluates a joined derived table again for every row</li>
+    <li><a href="https://github.com/h2database/h2database/pull/4389">PR #4389</a>: Fix ANALYZE being skipped when a query timeout is set, and handle cancellation of explicit ANALYZE statements.</li>
+    <li>Fix reading pre-2.5 transaction values during MVStore compaction and recovery</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4479">Issue #4479</a>: persisted WRITE_DELAY restored when database reopens</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4457">Issue #4457</a>: Invalid chunk after abrupt shutdown preclude subsequent file space reuse</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4446">Issue #4446</a>: Committed data lost after reopening a crashed database once RETENTION_TIME elapsed (stale store header)</li>
+    <li><a href="https://github.com/h2database/h2database/issues/3958">Issue #3958</a>: org.h2.tools.Recover not dealing with Arrays correctly</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4222">Issue #4222</a>: "Generated column cannot be assigned" when database is recovered from sql script</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4354">Issue #4354</a>: H2 database Upgrade utility fails for recent 2.* versions</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4230">Issue #4230</a>: BuildBase.java calls javadoc without respecting JAVA_HOME</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4438">Issue #4438</a>: No error when GROUP BY column has the same name as a select alias</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4436">Issue #4436</a>: SUM() of a negated typed NULL fails with "SUM or AVG on wrong data type"</li>
+    <li><a href="https://github.com/h2database/h2database/issues/3971">Issue #3971</a>: DROP ALL OBJECTS doesn't drop local temporary tables</li>
+    <li><a href="https://github.com/h2database/h2database/issues/3961">Issue #3961</a>: CREATE TABLE succeeds or fails depending on the order of the CONSTRAINT statements</li>
+    <li><a href="https://github.com/h2database/h2database/issues/3104">Issue #3104</a>: TO_CHAR() can format hexadecimal numbers only up to 32 bits</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4187">Issue #4187</a>: Duplicate table aliases should throw own exception</li>
+    <li><a href="https://github.com/h2database/h2database/issues/2433">Issue #2433</a>: DROP SEQUENCE does not check domain constraints</li>
+    <li><a href="https://github.com/h2database/h2database/issues/4455">Issue #4455</a>: Fix SELECT DISTINCT ... ORDER BY ... DESC LIMIT n returning wrong values when the optimizer uses an ascending index to find distinct values.
+    </li>
 </ul>
 
 <h2>Version 2.5.252 (2026-09-23)</h2>

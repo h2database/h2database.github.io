@@ -88,7 +88,7 @@ SQL Grammar
 <a href="grammar.html">SQL Grammar</a><br />
 <a href="systemtables.html">System Tables</a><br />
 <a href="../javadoc/index.html">Javadoc</a><br />
-<a href="https://github.com/h2database/h2database/releases/download/version-2.5.252/h2.pdf">PDF (2 MB)</a><br />
+<a href="https://github.com/h2database/h2database/releases/download/version-2.6.260/h2.pdf">PDF (2 MB)</a><br />
 <br />
 <b>Support</b><br />
 <a href="faq.html">FAQ</a><br />
@@ -514,6 +514,8 @@ syntax-end -->
 
     <a href="#query" >Query</a><br />
 
+    <a href="#query_name" >Query name</a><br />
+
     <a href="#quoted_name" >Quoted Name</a><br />
 
     <a href="#referential_constraint" >Referential Constraint</a><br />
@@ -687,12 +689,14 @@ syntax-end -->
             
                 <a href="#query" >Query</a><br />
             
+                <a href="#query_name" >Query name</a><br />
+            
                 <a href="#quoted_name" >Quoted Name</a><br />
             
                 <a href="#referential_constraint" >Referential Constraint</a><br />
+                    </td><td class="index">
             
                 <a href="#references_specification" >References Specification</a><br />
-                    </td><td class="index">
             
                 <a href="#referential_triggered_action" >Referential Triggered Action</a><br />
             
@@ -2677,7 +2681,7 @@ syntax-end -->
 | <a href="grammar.html#string">optionString</a></span>
 </pre>
 syntax-end -->
-<p>Optional parameters for <code class="notranslate">CSVREAD</code> and <code class="notranslate">CSVWRITE</code>. Instead of setting the options one by one, all options can be combined into a space separated key-value pairs, as follows: <code class="notranslate">STRINGDECODE(&#39;charset=UTF-8 escape=\" fieldDelimiter=\" fieldSeparator=, &#39; || &#39;lineComment=# lineSeparator=\n null= rowSeparator=&#39;)</code>. The following options are supported:</p><p><code class="notranslate">caseSensitiveColumnNames</code> (true or false; disabled by default),</p><p><code class="notranslate">charset</code> (for example &#39;<code class="notranslate">UTF</code>-8&#39;),</p><p><code class="notranslate">escape</code> (the character that escapes the field delimiter),</p><p><code class="notranslate">fieldDelimiter</code> (a double quote by default),</p><p><code class="notranslate">fieldSeparator</code> (a comma by default),</p><p><code class="notranslate">lineComment</code> (disabled by default),</p><p><code class="notranslate">lineSeparator</code> (the line separator used for writing; ignored for reading),</p><p><code class="notranslate">null</code> Support reading existing <code class="notranslate">CSV</code> files that contain explicit <code class="notranslate">null</code> delimiters. Note that an empty, unquoted values are also treated as null.</p><p><code class="notranslate">quotedNulls</code> (quotes the nullString. true of false; disabled by default),</p><p><code class="notranslate">preserveWhitespace</code> (true or false; disabled by default),</p><p><code class="notranslate">writeColumnHeader</code> (true or false; enabled by default).</p><p>For a newline or other special character, use <code class="notranslate">STRINGDECODE</code> as in the example above. A space needs to be escaped with a backslash (<code class="notranslate">&#39;\ &#39;</code>), and a backslash needs to be escaped with another backslash (<code class="notranslate">&#39;\\&#39;</code>). All other characters are not to be escaped, that means newline and tab characters are written as such.</p>
+<p>Optional parameters for <code class="notranslate">CSVREAD</code> and <code class="notranslate">CSVWRITE</code>. Instead of setting the options one by one, all options can be combined into a space separated key-value pairs, as follows: <code class="notranslate">STRINGDECODE(&#39;charset=UTF-8 escape=\" fieldDelimiter=\" fieldSeparator=, &#39; || &#39;lineComment=# lineSeparator=\n null= rowSeparator=&#39;)</code>. The following options are supported:</p><p><code class="notranslate">binaryColumns</code> (a comma separated list of 1-based column numbers that contain binary values; these columns are read as hexadecimal and returned as byte arrays),</p><p><code class="notranslate">caseSensitiveColumnNames</code> (true or false; disabled by default),</p><p><code class="notranslate">charset</code> (for example &#39;<code class="notranslate">UTF</code>-8&#39;),</p><p><code class="notranslate">escape</code> (the character that escapes the field delimiter),</p><p><code class="notranslate">fieldDelimiter</code> (a double quote by default),</p><p><code class="notranslate">fieldSeparator</code> (a comma by default),</p><p><code class="notranslate">lineComment</code> (disabled by default),</p><p><code class="notranslate">lineSeparator</code> (the line separator used for writing; ignored for reading),</p><p><code class="notranslate">null</code> Support reading existing <code class="notranslate">CSV</code> files that contain explicit <code class="notranslate">null</code> delimiters. Note that an empty, unquoted values are also treated as null.</p><p><code class="notranslate">quotedNulls</code> (quotes the nullString. true of false; disabled by default),</p><p><code class="notranslate">preserveWhitespace</code> (true or false; disabled by default),</p><p><code class="notranslate">writeColumnHeader</code> (true or false; enabled by default).</p><p>For a newline or other special character, use <code class="notranslate">STRINGDECODE</code> as in the example above. A space needs to be escaped with a backslash (<code class="notranslate">&#39;\ &#39;</code>), and a backslash needs to be escaped with another backslash (<code class="notranslate">&#39;\\&#39;</code>). All other characters are not to be escaped, that means newline and tab characters are written as such.</p>
 <p>Example:</p>
 <p class="notranslate">CALL CSVWRITE(&#39;test2.csv&#39;, &#39;SELECT * FROM TEST&#39;, &#39;charset=UTF-8 fieldSeparator=|&#39;);</p>
 
@@ -3064,20 +3068,38 @@ syntax-end -->
 <h3 id="query" class="notranslate" onclick="switchBnf(this)">Query</h3>
 <!-- railroad-start -->
 <pre name="bnf" style="display: none">
-<a href="commands.html#select">select</a> | <a href="commands.html#explicit_table">explicitTable</a> | <a href="commands.html#table_value">tableValue</a>
+<a href="commands.html#select">select</a> | <a href="commands.html#explicit_table">explicitTable</a> | <a href="commands.html#table_value">tableValue</a> | <a href="commands.html#with">with</a>
 </pre>
 <div name="railroad">
-<table class="railroad"><tr class="railroad"><td class="ts"></td><td class="d"><code class="c"><a href="commands.html#select">select</a></code></td><td class="te"></td></tr><tr class="railroad"><td class="ks"></td><td class="d"><code class="c"><a href="commands.html#explicit_table">explicitTable</a></code></td><td class="ke"></td></tr><tr class="railroad"><td class="ls"></td><td class="d"><code class="c"><a href="commands.html#table_value">tableValue</a></code></td><td class="le"></td></tr></table>
+<table class="railroad"><tr class="railroad"><td class="ts"></td><td class="d"><code class="c"><a href="commands.html#select">select</a></code></td><td class="te"></td></tr><tr class="railroad"><td class="ks"></td><td class="d"><code class="c"><a href="commands.html#explicit_table">explicitTable</a></code></td><td class="ke"></td></tr><tr class="railroad"><td class="ks"></td><td class="d"><code class="c"><a href="commands.html#table_value">tableValue</a></code></td><td class="ke"></td></tr><tr class="railroad"><td class="ls"></td><td class="d"><code class="c"><a href="commands.html#with">with</a></code></td><td class="le"></td></tr></table>
 </div>
 <!-- railroad-end -->
 <!-- syntax-start
 <pre class="notranslate">
-<a href="commands.html#select">select</a> | <a href="commands.html#explicit_table">explicitTable</a> | <a href="commands.html#table_value">tableValue</a>
+<a href="commands.html#select">select</a> | <a href="commands.html#explicit_table">explicitTable</a> | <a href="commands.html#table_value">tableValue</a> | <a href="commands.html#with">with</a>
 </pre>
 syntax-end -->
-<p>A query, such as <code class="notranslate">SELECT</code>, explicit table, or table value.</p>
+<p>A query, such as <code class="notranslate">SELECT</code>, explicit table, or table value, optionally with a <code class="notranslate">WITH</code> clause (common table expression).</p>
 <p>Example:</p>
 <p class="notranslate">SELECT ID FROM TEST;<br />TABLE TEST;<br />VALUES (1, 2), (3, 4);</p>
+
+<h3 id="query_name" class="notranslate" onclick="switchBnf(this)">Query name</h3>
+<!-- railroad-start -->
+<pre name="bnf" style="display: none">
+<a href="grammar.html#name">name</a>
+</pre>
+<div name="railroad">
+<code class="c"><a href="grammar.html#name">name</a></code>
+</div>
+<!-- railroad-end -->
+<!-- syntax-start
+<pre class="notranslate">
+<a href="grammar.html#name">name</a>
+</pre>
+syntax-end -->
+<p>Name of a common table expression (<code class="notranslate">WITH</code> clause).</p>
+<p>Example:</p>
+<p class="notranslate">CTE1</p>
 
 <h3 id="quoted_name" class="notranslate" onclick="switchBnf(this)">Quoted Name</h3>
 <!-- railroad-start -->
@@ -3267,7 +3289,7 @@ syntax-end -->
 { NEXT | <span class="ruleH2">{ CURRENT }</span> } VALUE FOR [<a href="grammar.html#name">schemaName</a>.]<a href="grammar.html#name">sequenceName</a>
 </pre>
 syntax-end -->
-<p>The next or current value of a sequence.</p><p>When the next value is requested the sequence is incremented and the current value of the sequence and the last identity in the current session are updated with the generated value. The next value of the sequence is generated only once for each processed row. If this expression is used multiple times with the same sequence it returns the same value within a processed row. Used values are never re-used, even when the transaction is rolled back.</p><p>Current value may only be requested after generation of the sequence value in the current session. It returns the latest generated value for the current session.</p><p>If a single command contains next and current value expressions for the same sequence there is no guarantee that the next value expression will be evaluated before the evaluation of current value expression.</p>
+<p>The next or current value of a sequence.</p><p>When the next value is requested the sequence is incremented and the current value of the sequence and the last identity in the current session are updated with the generated value. The next value of the sequence is generated only once for each processed row. If this expression is used multiple times with the same sequence it returns the same value within a processed row. The next value may not be requested in a grouped query, except in compatibility modes where it returns different values for each invocation. Used values are never re-used, even when the transaction is rolled back.</p><p>Current value may only be requested after generation of the sequence value in the current session. It returns the latest generated value for the current session.</p><p>If a single command contains next and current value expressions for the same sequence there is no guarantee that the next value expression will be evaluated before the evaluation of current value expression.</p>
 <p>Example:</p>
 <p class="notranslate">NEXT VALUE FOR SEQ1<br />CURRENT VALUE FOR SCHEMA2.SEQ2</p>
 
